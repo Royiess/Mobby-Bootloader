@@ -206,8 +206,11 @@ mb.mt on/off`
             ? "🚧 Maintenance"
             : "🟢 Online";
         const prefix = s.prefix ? ` • prefix \`${s.prefix}\`` : "";
+        const end = s.maintenance && s.maintenanceEndsAt
+          ? ` • ends <t:${Math.floor(s.maintenanceEndsAt / 1000)}:R>`
+          : "";
 
-        return `${flag} **${r.name}**${prefix}`;
+        return `${flag} **${r.name}**${prefix}${end}`;
       });
 
       // Bots reporting heartbeats that aren't in the control list
